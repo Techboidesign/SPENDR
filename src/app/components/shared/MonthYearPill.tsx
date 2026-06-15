@@ -36,17 +36,16 @@ function MonthNavButton({
   onClick,
   disabled,
   ariaLabel,
-  compact = false,
   children,
 }: {
   onClick: () => void;
   disabled: boolean;
   ariaLabel: string;
-  compact?: boolean;
   children: ReactNode;
 }) {
   const c = useAppColors();
-  const size = compact ? 28 : 32;
+  /** 44px — minimum comfortable mobile touch target. */
+  const size = 44;
   return (
     <button
       type="button"
@@ -150,7 +149,7 @@ export function MonthYearPill({
           style={{
             display: 'flex',
             alignItems: 'center',
-            gap: isInline ? 4 : 6,
+            gap: isInline ? 6 : 8,
             minWidth: 0,
             flex: isInline ? '0 1 auto' : 1,
             width: !isInline && trailingSlot == null ? '100%' : undefined,
@@ -169,8 +168,9 @@ export function MonthYearPill({
                   ...pillBase,
                   flex: '0 1 auto',
                   minWidth: 0,
-                  padding: '6px 10px',
-                  fontSize: 11,
+                  minHeight: 44,
+                  padding: '8px 12px',
+                  fontSize: 12,
                   cursor: disabled ? 'default' : 'pointer',
                   backgroundColor: disabled ? '#9CA3AF' : BRAND,
                   color: '#FFFFFF',
@@ -178,23 +178,21 @@ export function MonthYearPill({
                 }}
               >
                 <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{monthDisplay}</span>
-                <CaretDown size={10} weight="bold" color="#FFFFFF" aria-hidden />
+                <CaretDown size={12} weight="bold" color="#FFFFFF" aria-hidden />
               </button>
               <MonthNavButton
                 onClick={goPrev}
                 disabled={disabled || !canGoPrev}
                 ariaLabel="Previous month"
-                compact
               >
-                <CaretLeft size={14} weight="bold" aria-hidden />
+                <CaretLeft size={20} weight="bold" aria-hidden />
               </MonthNavButton>
               <MonthNavButton
                 onClick={goNext}
                 disabled={disabled || !canGoNext}
                 ariaLabel="Next month"
-                compact
               >
-                <CaretRight size={14} weight="bold" aria-hidden />
+                <CaretRight size={20} weight="bold" aria-hidden />
               </MonthNavButton>
             </>
           ) : (
@@ -204,7 +202,7 @@ export function MonthYearPill({
                 disabled={disabled || !canGoPrev}
                 ariaLabel="Previous month"
               >
-                <CaretLeft size={16} weight="bold" aria-hidden />
+                <CaretLeft size={20} weight="bold" aria-hidden />
               </MonthNavButton>
               <button
                 ref={monthBtnRef}
@@ -217,6 +215,7 @@ export function MonthYearPill({
                   ...pillBase,
                   flex: 1,
                   minWidth: 0,
+                  minHeight: 44,
                   cursor: disabled ? 'default' : 'pointer',
                   backgroundColor: disabled ? '#9CA3AF' : BRAND,
                   color: '#FFFFFF',
@@ -231,7 +230,7 @@ export function MonthYearPill({
                 disabled={disabled || !canGoNext}
                 ariaLabel="Next month"
               >
-                <CaretRight size={16} weight="bold" aria-hidden />
+                <CaretRight size={20} weight="bold" aria-hidden />
               </MonthNavButton>
             </>
           )}
