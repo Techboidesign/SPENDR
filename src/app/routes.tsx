@@ -1,3 +1,4 @@
+import { lazy, Suspense, type ComponentType } from 'react';
 import { createBrowserRouter, Outlet, Navigate, useLocation } from 'react-router';
 import { useApp } from './context/AppContext';
 import { OnboardingProvider, useOnboarding, getOnboardingRoute } from './context/OnboardingContext';
@@ -7,27 +8,36 @@ import RootLayout from './components/RootLayout';
 import SubPageLayout from './components/SubPageLayout';
 import PhoneFrameLayout from './components/PhoneFrameLayout';
 import HomeScreen from './components/screens/HomeScreen';
-import ExpensesScreen from './components/screens/ExpensesScreen';
-import BudgetScreen from './components/screens/BudgetScreen';
-import InsightsScreen from './components/screens/InsightsScreen';
-import UserProfileScreen from './components/screens/UserProfileScreen';
-import HelpScreen from './components/screens/HelpScreen';
-import PrivacyScreen from './components/screens/PrivacyScreen';
 
-// Auth screens
-import WelcomeScreen from './components/screens/auth/WelcomeScreen';
-import SignUpScreen from './components/screens/auth/SignUpScreen';
-import LogInScreen from './components/screens/auth/LogInScreen';
-import ForgotPasswordScreen from './components/screens/auth/ForgotPasswordScreen';
-import AuthCallbackScreen from './components/screens/auth/AuthCallbackScreen';
+/** Lazy route screen: own chunk, splash while it loads. */
+function screen(load: () => Promise<{ default: ComponentType }>) {
+  const Screen = lazy(load);
+  return function LazyScreen() {
+    return (
+      <Suspense fallback={<SpendrLoadingSplash />}>
+        <Screen />
+      </Suspense>
+    );
+  };
+}
 
-// Onboarding screens
-import Step1NameBasics from './components/screens/onboarding/Step1NameBasics';
-import Step3MonthlyIncome from './components/screens/onboarding/Step3MonthlyIncome';
-import Step4Budget from './components/screens/onboarding/Step4Budget';
-import Step5Categories from './components/screens/onboarding/Step5Categories';
-import Step6Notifications from './components/screens/onboarding/Step6Notifications';
-import Step7Complete from './components/screens/onboarding/Step7Complete';
+const ExpensesScreen = screen(() => import('./components/screens/ExpensesScreen'));
+const BudgetScreen = screen(() => import('./components/screens/BudgetScreen'));
+const InsightsScreen = screen(() => import('./components/screens/InsightsScreen'));
+const UserProfileScreen = screen(() => import('./components/screens/UserProfileScreen'));
+const HelpScreen = screen(() => import('./components/screens/HelpScreen'));
+const PrivacyScreen = screen(() => import('./components/screens/PrivacyScreen'));
+const WelcomeScreen = screen(() => import('./components/screens/auth/WelcomeScreen'));
+const SignUpScreen = screen(() => import('./components/screens/auth/SignUpScreen'));
+const LogInScreen = screen(() => import('./components/screens/auth/LogInScreen'));
+const ForgotPasswordScreen = screen(() => import('./components/screens/auth/ForgotPasswordScreen'));
+const AuthCallbackScreen = screen(() => import('./components/screens/auth/AuthCallbackScreen'));
+const Step1NameBasics = screen(() => import('./components/screens/onboarding/Step1NameBasics'));
+const Step3MonthlyIncome = screen(() => import('./components/screens/onboarding/Step3MonthlyIncome'));
+const Step4Budget = screen(() => import('./components/screens/onboarding/Step4Budget'));
+const Step5Categories = screen(() => import('./components/screens/onboarding/Step5Categories'));
+const Step6Notifications = screen(() => import('./components/screens/onboarding/Step6Notifications'));
+const Step7Complete = screen(() => import('./components/screens/onboarding/Step7Complete'));
 
 /** Pathless layout route — provides OnboardingProvider (+ AppProvider) to the entire router tree */
 function ProvidersLayout() {
