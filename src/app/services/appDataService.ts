@@ -511,7 +511,7 @@ export async function syncActionToSupabase(
       if (
         expense &&
         isFocusCategoryId(expense.categoryId) &&
-        goalRequiresTargetSetup(action.goal)
+        action.goal !== null && goalRequiresTargetSetup(action.goal)
       ) {
         const { error } = await supabase.from('expenses').upsert(expenseToRow(userId, expense));
         if (error) throw error;

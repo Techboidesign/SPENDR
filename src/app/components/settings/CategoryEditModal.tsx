@@ -58,7 +58,9 @@ export function CategoryEditModal({
   const [colorPresetId, setColorPresetId] = useState<string>('indigo');
 
   const categoriesForIconUse = useMemo(() => {
-    const byId = new Map(categories.map(cat => [cat.id, cat]));
+    const byId = new Map<string, { id: string; iconKey: CategoryIconKey }>(
+      categories.map(cat => [cat.id, cat]),
+    );
     for (const cat of additionalCategories) {
       if (!byId.has(cat.id)) byId.set(cat.id, cat);
     }
@@ -247,7 +249,7 @@ export function CategoryEditModal({
                     unavailable
                       ? c.textFaint
                       : selected
-                        ? (preset.iconColor ?? preset.color)
+                        ? preset.iconColor
                         : c.textFaint
                   }
                 />

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import {
   DownloadSimple, UploadSimple, Trash,
-  Tag, Bell, Question, CaretRight, Check, X, Plus,
+  Tag, Bell, Question, CaretRight, Check, X, Plus, type Icon,
   ChartBar, Receipt, ShieldCheck, Info, SignOut, Target, Moon, Sun,
 } from '@phosphor-icons/react';
 import { useAppColors, useAppearance } from '../../context/AppearanceContext';
@@ -68,7 +68,7 @@ function SettingsSection({ title, children }: { title: string; children: React.R
 function SettingsRow({
   icon: Icon, iconBg, iconColor, label, value, onClick, danger, last,
 }: {
-  icon: React.ElementType;
+  icon: Icon;
   iconBg: string;
   iconColor: string;
   label: string;
@@ -98,10 +98,13 @@ function SettingsRow({
   );
 }
 
-function Toggle({ value, onChange }: { value: boolean; onChange: (v: boolean) => void }) {
+function Toggle({ value, onChange, label }: { value: boolean; onChange: (v: boolean) => void; label: string }) {
   const c = useAppColors();
   return (
     <button
+      role="switch"
+      aria-checked={value}
+      aria-label={label}
       onClick={() => onChange(!value)}
       style={{
         width: 44, height: 26, borderRadius: 13,
@@ -125,7 +128,7 @@ function Toggle({ value, onChange }: { value: boolean; onChange: (v: boolean) =>
 function InlineEditRow({
   icon: Icon, iconBg, iconColor, label, amount, onSave, last,
 }: {
-  icon: React.ElementType;
+  icon: Icon;
   iconBg: string;
   iconColor: string;
   label: string;
@@ -519,6 +522,7 @@ export default function SettingsScreen() {
             <AppIconChip icon={isDark ? Moon : Sun} accentColor={c.accent} lightBg={c.accentSoft} />
             <span style={{ flex: 1, ...listRowLabelStyle(c) }}>Dark mode</span>
             <Toggle
+              label="Dark mode"
               value={isDark}
               onChange={next => setAppearance(next ? 'dark' : 'light')}
             />
@@ -627,6 +631,7 @@ export default function SettingsScreen() {
                 <AppIconChip icon={Icon} accentColor={row.color} lightBg={row.bg} />
                 <span style={{ flex: 1, ...listRowLabelStyle(c) }}>{row.label}</span>
                 <Toggle
+                  label={row.label}
                   value={prefs[row.key]}
                   onChange={v => setNotificationPref(row.key, v)}
                 />

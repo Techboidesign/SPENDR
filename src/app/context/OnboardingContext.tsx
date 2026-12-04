@@ -73,7 +73,7 @@ export interface OnboardingState {
   lastStepId: string | null;
   data: Partial<OnboardingData>;
   completedAt: string | null;
-  version: 1;
+  version: number;
 }
 
 export interface AuthState {
@@ -213,7 +213,7 @@ export function OnboardingProvider({ children }: { children: React.ReactNode }) 
         clearShowcaseSession();
         const nextAuth = sessionToAuth(session);
         setAuthState(nextAuth);
-        void loadOnboardingForUser(nextAuth.userId);
+        void loadOnboardingForUser(session.user.id);
         setAuthLoading(false);
         return;
       }
@@ -244,7 +244,7 @@ export function OnboardingProvider({ children }: { children: React.ReactNode }) 
         clearShowcaseSession();
         const nextAuth = sessionToAuth(session);
         setAuthState(nextAuth);
-        void loadOnboardingForUser(nextAuth.userId);
+        void loadOnboardingForUser(session.user.id);
         return;
       }
 

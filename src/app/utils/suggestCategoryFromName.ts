@@ -1528,7 +1528,7 @@ function scoreCategoryNames(
   norm: string,
   scores: Map<string, number>,
   allowed: Set<string>,
-  catalogNames: { id: string; name: string }[],
+  catalogNames: readonly { id: string; name: string }[],
 ) {
   for (const cat of catalogNames) {
     if (!allowed.has(cat.id)) continue;

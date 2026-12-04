@@ -745,7 +745,6 @@ export default function ExpensesScreen() {
                       style={{
                         padding: '6px 14px',
                         borderRadius: 9999,
-                        border: 'none',
                         cursor: headerLocked ? 'default' : 'pointer',
                         fontSize: 12,
                         fontWeight: isActive && !headerLocked ? 600 : 500,

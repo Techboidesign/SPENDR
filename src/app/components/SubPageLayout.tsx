@@ -79,6 +79,8 @@ export default function SubPageLayout() {
               pointerEvents: isSubPage ? 'none' : 'auto',
             }}
             aria-hidden={isSubPage}
+            // React 18 types lack `inert`; blocks keyboard focus while the sub-page covers Settings.
+            {...(isSubPage ? { inert: '' } : {})}
           >
             <SettingsScreen />
           </div>

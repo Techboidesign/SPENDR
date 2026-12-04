@@ -145,7 +145,7 @@ export function ExpenseSwipeRow({
   const c = useAppColors();
   const { isDark } = useAppearance();
   const reduceMotion = useReducedMotion();
-  const x = useMotionValue(0);
+  const x = useMotionValue<number | string>(0);
   const [offset, setOffset] = useState(0);
   const offsetRef = useRef(0);
   const draggingRef = useRef(false);
@@ -167,7 +167,7 @@ export function ExpenseSwipeRow({
   }, []);
 
   useMotionValueEvent(x, 'change', latest => {
-    syncPanelOffset(latest);
+    if (typeof latest === 'number') syncPanelOffset(latest);
   });
 
   const animateX = useCallback(

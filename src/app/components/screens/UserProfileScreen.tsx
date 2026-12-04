@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router';
 import {
   ArrowLeft, Camera, User, EnvelopeSimple, Phone,
   Lock, ShieldCheck, CalendarBlank, Crown, SignOut,
-  Check, X, CaretRight, Eye, EyeSlash,
+  Check, X, CaretRight, Eye, EyeSlash, type Icon,
 } from '@phosphor-icons/react';
 import { useApp } from '../../context/AppContext';
 import { AppIconChip } from '../ui/AppIconChip';
@@ -45,7 +45,7 @@ function ProfileCard({ children }: { children: React.ReactNode }) {
 
 /* ─────────── Tap-to-edit field row ─────────── */
 interface FieldRowProps {
-  icon: React.ElementType;
+  icon: Icon;
   iconBg: string;
   iconColor: string;
   label: string;
@@ -455,6 +455,7 @@ export default function UserProfileScreen() {
           )}
           {/* Camera button */}
           <button
+            aria-label="Change profile photo"
             onClick={handleAvatarClick}
             style={{
               position: 'absolute', bottom: -2, right: -2,

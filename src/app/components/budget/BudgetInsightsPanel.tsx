@@ -413,9 +413,10 @@ export function BudgetInsightsPanel({
               </p>
             ) : (
               <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
-                <div style={{ position: 'relative', width: 110, height: 110, flexShrink: 0 }}>
+                <div style={{ position: 'relative', width: 110, height: 110, flexShrink: 0 }} aria-hidden>
                   <PieChart width={110} height={110} margin={{ top: 0, right: 0, bottom: 0, left: 0 }}>
                     <Pie
+                      rootTabIndex={-1}
                       data={recurringData}
                       cx="50%"
                       cy="50%"
@@ -595,9 +596,10 @@ export function BudgetInsightsPanel({
               </p>
             ) : (
               <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
-                <div style={{ position: 'relative', width: 110, height: 110, flexShrink: 0 }}>
+                <div style={{ position: 'relative', width: 110, height: 110, flexShrink: 0 }} aria-hidden>
                   <PieChart width={110} height={110} margin={{ top: 0, right: 0, bottom: 0, left: 0 }}>
                     <Pie
+                      rootTabIndex={-1}
                       data={recurringData}
                       cx="50%"
                       cy="50%"

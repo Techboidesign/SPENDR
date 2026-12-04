@@ -180,7 +180,7 @@ export function AddExpenseModal() {
       });
 
       setLockedChipOrderIds(null);
-      setCategoryId(suggested);
+      setCategoryId(suggested ?? '');
       setCategoryAutoOrdered(true);
       setCategoryScrollToken(t => t + 1);
     }, CATEGORY_SUGGEST_DEBOUNCE_MS);

@@ -138,7 +138,7 @@ export function SavingsGoalEditModal({
             value={draft.name}
             onChange={e => setDraft({ ...draft, name: e.target.value })}
             placeholder="e.g. PlayStation 5"
-            fieldStyle={fieldStyle}
+            style={fieldStyle}
           />
         </div>
 
@@ -180,7 +180,7 @@ export function SavingsGoalEditModal({
                   <IconOption
                     size={16}
                     weight={selected ? 'fill' : 'light'}
-                    color={selected ? (preset.iconColor ?? preset.color) : c.textFaint}
+                    color={selected ? preset.iconColor : c.textFaint}
                   />
                 </button>
               );

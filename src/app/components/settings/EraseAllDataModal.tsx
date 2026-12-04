@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useLayoutEffect, useState, type CSSProperties } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { createPortal } from 'react-dom';
 import { Warning, DownloadSimple, Trash, ArrowLeft } from '@phosphor-icons/react';
@@ -32,7 +32,6 @@ export function EraseAllDataModal({
   const [exportAcknowledged, setExportAcknowledged] = useState(false);
   const [isErasing, setIsErasing] = useState(false);
   const [host, setHost] = useState<HTMLElement | null>(null);
-  const captureRef = useRef<HTMLDivElement>(null);
 
   useScrollLock(open);
 
@@ -41,12 +40,13 @@ export function EraseAllDataModal({
   }, [open]);
 
   useEffect(() => {
-    const el = captureRef.current;
+    // No ref on the AnimatePresence child: motion reads props.ref, which warns on React 18.
+    const el = host?.querySelector<HTMLElement>('[data-touch-capture]');
     if (!open || !el) return;
     const blockTouchScroll = (e: TouchEvent) => e.preventDefault();
     el.addEventListener('touchmove', blockTouchScroll, { passive: false });
     return () => el.removeEventListener('touchmove', blockTouchScroll);
-  }, [open]);
+  }, [open, host]);
 
   useEffect(() => {
     if (!open) return;
@@ -115,7 +115,7 @@ export function EraseAllDataModal({
     <AnimatePresence>
       {open && (
         <motion.div
-          ref={captureRef}
+          data-touch-capture
           key="erase-overlay"
           role="presentation"
           initial={backdropMotion.initial}
