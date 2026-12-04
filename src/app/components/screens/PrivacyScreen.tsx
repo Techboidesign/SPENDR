@@ -75,7 +75,7 @@ export default function PrivacyScreen() {
             fontFamily: 'inherit',
           }}
         >
-          <ArrowLeft size={18} weight="light" color="#3E37FF" />
+          <ArrowLeft size={18} weight="light" color={c.accentText} />
           <span style={{ fontSize: 15, fontWeight: 500, color: c.accentText }}>Settings</span>
         </button>
         <h2 style={{
