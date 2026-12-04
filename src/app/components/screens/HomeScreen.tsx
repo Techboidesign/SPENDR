@@ -664,7 +664,7 @@ export default function HomeScreen() {
                     className="font-figure"
                     style={{
                       display: 'block',
-                      fontSize: 28,
+                      fontSize: formatCurrency(totalSpent).length > 10 ? 21 : 28, // keep long figures inside the ring
                       color: c.text,
                       letterSpacing: -1.2,
                       lineHeight: 1,

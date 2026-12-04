@@ -19,6 +19,7 @@ import {
 } from '../data/notificationPreferences';
 import { INITIAL_APP_STATE } from '../data/sampleData';
 import { getItem, setItem } from '../utils/storage';
+import { APPEARANCE_STORAGE_KEY } from '../theme/appColors';
 import { isSupabaseConfigured } from '../../lib/supabase';
 import type { AuthState, OnboardingState } from './OnboardingContext';
 import {
@@ -444,6 +445,8 @@ export function AppProvider({
         return;
       }
 
+      // Store first: HYDRATE_STATE below re-reads stored appearance and would revert the toggle.
+      if (action.type === 'SET_APPEARANCE') setItem(APPEARANCE_STORAGE_KEY, action.mode);
       const nextState = reducer(stateRef.current, action);
       stateRef.current = nextState;
       // Apply computed state directly — baseDispatch(action) would re-run the reducer on
