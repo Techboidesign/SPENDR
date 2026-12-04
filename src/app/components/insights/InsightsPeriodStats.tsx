@@ -105,7 +105,7 @@ export function InsightsPeriodStats({
             </p>
             <p
               style={{
-                fontSize: compact ? 8 : 10,
+                fontSize: 10,
                 color: c.textFaint,
                 margin: 0,
                 fontWeight: 500,

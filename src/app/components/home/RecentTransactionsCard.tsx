@@ -99,7 +99,7 @@ function TransactionCard({
             style={{
               display: 'inline-block',
               marginTop: 2,
-              fontSize: 9,
+              fontSize: 10,
               fontWeight: 600,
               color: expense.type === 'monthly' ? c.warning : '#7C3AED',
               backgroundColor: expense.type === 'monthly' ? c.warningSoft : '#EDE9FE',

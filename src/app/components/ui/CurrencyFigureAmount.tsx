@@ -1,15 +1,6 @@
-/** Split `€1,234.56` → main `€1,234` + decimals `.56` for typographic hierarchy. */
-export function splitCurrencyForDisplay(formatted: string): {
-  main: string;
-  decimals: string | null;
-} {
-  const dot = formatted.lastIndexOf('.');
-  if (dot === -1) return { main: formatted, decimals: null };
-  return {
-    main: formatted.slice(0, dot),
-    decimals: formatted.slice(dot),
-  };
-}
+import { splitCurrencyForDisplay } from '../../utils/formatCurrency';
+
+export { splitCurrencyForDisplay };
 
 const SIZES = {
   default: { main: 26, decimals: 17 },

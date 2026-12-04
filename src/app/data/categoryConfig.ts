@@ -1,4 +1,4 @@
-import type { Icon as PhosphorIcon } from '@phosphor-icons/react';
+import type { Icon } from '@phosphor-icons/react';
 import {
   House,
   ShoppingCart,
@@ -81,7 +81,7 @@ export type CategoryIconKey =
 export const CATEGORY_ICON_OPTIONS: {
   key: CategoryIconKey;
   label: string;
-  Icon: React.ComponentType<React.ComponentProps<typeof PhosphorIcon>>;
+  Icon: Icon;
 }[] = [
   { key: 'house', label: 'Home', Icon: House },
   { key: 'cart', label: 'Groceries', Icon: ShoppingCart },
@@ -123,11 +123,15 @@ export const CATEGORY_ICON_OPTIONS: {
 
 export const CATEGORY_ICON_MAP: Record<
   CategoryIconKey,
-  React.ComponentType<React.ComponentProps<typeof PhosphorIcon>>
+  Icon
 > = Object.fromEntries(CATEGORY_ICON_OPTIONS.map(o => [o.key, o.Icon])) as Record<
   CategoryIconKey,
-  React.ComponentType<React.ComponentProps<typeof PhosphorIcon>>
+  Icon
 >;
+
+function asIconKey(key: string | undefined): CategoryIconKey | undefined {
+  return key !== undefined && key in CATEGORY_ICON_MAP ? (key as CategoryIconKey) : undefined;
+}
 
 export const DEFAULT_ICON_BY_CATEGORY_ID: Record<string, CategoryIconKey> = {
   rent: 'house',
@@ -200,7 +204,7 @@ export function resolveCategory(
   base: Category,
   custom?: CategoryCustomization,
 ): Category & { iconKey: CategoryIconKey } {
-  const iconKey = custom?.iconKey ?? DEFAULT_ICON_BY_CATEGORY_ID[base.id] ?? 'package';
+  const iconKey = asIconKey(custom?.iconKey) ?? DEFAULT_ICON_BY_CATEGORY_ID[base.id] ?? 'package';
   return {
     ...base,
     name: custom?.name?.trim() || base.name,
@@ -240,7 +244,7 @@ export function getCategoryIconKey(
   customizations: Record<string, CategoryCustomization> = {},
 ): CategoryIconKey {
   return (
-    customizations[categoryId]?.iconKey ??
+    asIconKey(customizations[categoryId]?.iconKey) ??
     DEFAULT_ICON_BY_CATEGORY_ID[categoryId] ??
     'package'
   );

@@ -23,7 +23,7 @@ export function AddCustomCategoryButton({
   const { isDark } = useAppearance();
 
   const onDark = onDarkSurface || isDark;
-  const labelColor = onDark ? ACCENT_ON_DARK_SURFACE : c.accent;
+  const labelColor = onDark ? ACCENT_ON_DARK_SURFACE : c.accentText;
   const strokeColor = onDark ? ACCENT_ON_DARK_SURFACE : c.borderSubtle;
   const isRow = variant === 'row';
 

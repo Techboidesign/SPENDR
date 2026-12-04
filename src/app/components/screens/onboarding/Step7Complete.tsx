@@ -14,21 +14,8 @@ import {
 } from '../../onboarding/OnboardingSummaryRow';
 import { ONBOARDING_STEP_COUNT } from '../../../theme/onboardingSteps';
 import OnboardingLayout, { useOnboardingTitleStyle } from './OnboardingLayout';
+import { formatCurrency } from '../../../utils/formatCurrency';
 import { formatErrorMessage } from '../../../utils/formatError';
-
-const CURRENCY_SYMBOLS: Record<string, string> = {
-  USD: '$',
-  EUR: '€',
-  GBP: '£',
-  JPY: '¥',
-  CAD: 'C$',
-  AUD: 'A$',
-};
-
-function formatMoney(amount: number, currency: string): string {
-  const sym = CURRENCY_SYMBOLS[currency] ?? '$';
-  return `${sym}${amount.toLocaleString()}`;
-}
 
 export default function Step7Complete() {
   const navigate = useNavigate();
@@ -81,12 +68,12 @@ export default function Step7Complete() {
 
   const incomeValue =
     monthlyAmount && monthlyAmount.value > 0
-      ? formatMoney(monthlyAmount.value, currency)
+      ? formatCurrency(monthlyAmount.value, currency)
       : 'Not set';
 
   const budgetValue =
     monthlyBudget != null && monthlyBudget > 0
-      ? formatMoney(monthlyBudget, currency)
+      ? formatCurrency(monthlyBudget, currency)
       : 'Not set';
 
   const categoryValue =

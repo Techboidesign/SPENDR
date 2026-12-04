@@ -139,8 +139,8 @@ export default function HelpScreen() {
             fontFamily: 'inherit',
           }}
         >
-          <ArrowLeft size={18} weight="light" color={c.accent} />
-          <span style={{ fontSize: 15, fontWeight: 500, color: c.accent }}>Settings</span>
+          <ArrowLeft size={18} weight="light" color={c.accentText} />
+          <span style={{ fontSize: 15, fontWeight: 500, color: c.accentText }}>Settings</span>
         </button>
         <h2 style={{
           fontSize: 17, fontWeight: 700, color: c.text,

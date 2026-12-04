@@ -19,6 +19,8 @@ export interface AppColorPalette {
   textMuted: string;
   textFaint: string;
   accent: string;
+  /** Accent as foreground text/links on non-accent backgrounds (AA); `accent` stays for fills. */
+  accentText: string;
   accentSoft: string;
   accentBorder: string;
   onAccent: string;
@@ -47,8 +49,10 @@ export interface AppColorPalette {
   success: string;
   successSoft: string;
   warning: string;
+  warningText: string;
   warningSoft: string;
   danger: string;
+  dangerText: string;
   dangerSoft: string;
   fab: string;
   notificationInfoBg: string;
@@ -74,9 +78,10 @@ export const APP_COLORS: Record<AppearanceMode, AppColorPalette> = {
     divider: '#F3F4F6',
     text: '#1A1A2E',
     textSecondary: '#4B5563',
-    textMuted: '#6B7280',
-    textFaint: '#9CA3AF',
+    textMuted: '#5A6371',
+    textFaint: '#66707C',
     accent: '#3E37FF',
+    accentText: '#3E37FF',
     accentSoft: '#EDEDFF',
     accentBorder: 'rgba(62, 55, 255, 0.35)',
     onAccent: '#FFFFFF',
@@ -107,8 +112,10 @@ export const APP_COLORS: Record<AppearanceMode, AppColorPalette> = {
     success: '#10B981',
     successSoft: '#D1FAE5',
     warning: '#D97706',
+    warningText: '#B45309',
     warningSoft: '#FEF3C7',
     danger: '#EF4444',
+    dangerText: '#B91C1C',
     dangerSoft: '#FEE2E2',
     fab: '#3E37FF',
     notificationInfoBg: '#FFFFFF',
@@ -132,8 +139,9 @@ export const APP_COLORS: Record<AppearanceMode, AppColorPalette> = {
     text: '#F2F2F7',
     textSecondary: '#C8C8D4',
     textMuted: '#9494A6',
-    textFaint: '#636372',
+    textFaint: '#848495',
     accent: '#3E37FF',
+    accentText: '#928EFF',
     accentSoft: 'rgba(62, 55, 255, 0.2)',
     accentBorder: 'rgba(62, 55, 255, 0.45)',
     onAccent: '#FFFFFF',
@@ -164,8 +172,10 @@ export const APP_COLORS: Record<AppearanceMode, AppColorPalette> = {
     success: '#34D399',
     successSoft: 'rgba(52, 211, 153, 0.16)',
     warning: '#FBBF24',
+    warningText: '#FBBF24',
     warningSoft: 'rgba(251, 191, 36, 0.14)',
     danger: '#F87171',
+    dangerText: '#F87171',
     dangerSoft: 'rgba(248, 113, 113, 0.14)',
     fab: '#3E37FF',
     notificationInfoBg: '#1C1C28',

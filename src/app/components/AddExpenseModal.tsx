@@ -475,7 +475,7 @@ export function AddExpenseModal() {
                 letterSpacing: -0.5,
               }}
             >
-              <span style={{ color: c.accent, fontWeight: 700 }}>{currencySymbol}</span>
+              <span style={{ color: c.accentText, fontWeight: 700 }}>{currencySymbol}</span>
               {formatNumpadAmountDisplay(amount)}
             </p>
           </div>

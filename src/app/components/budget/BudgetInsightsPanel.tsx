@@ -102,7 +102,7 @@ function MonthlyStackedBar({
   formatCurrency,
 }: {
   segments: Array<{ id: string; name: string; color: string; amount: number }>;
-  formatCurrency: (n: number) => string;
+  formatCurrency: (n: number, fractionDigits?: number) => string;
 }) {
   const c = useAppColors();
   const [hoveredId, setHoveredId] = useState<string | null>(null);
@@ -196,7 +196,7 @@ function MonthlyStackedBar({
             key={i}
             className="font-figure"
             style={{
-              fontSize: 7,
+              fontSize: 10,
               color: c.textFaint,
               lineHeight: 1,
               overflow: 'hidden',
@@ -204,7 +204,7 @@ function MonthlyStackedBar({
               whiteSpace: 'nowrap',
             }}
           >
-            {formatCurrency(Math.round(maxVal * frac))}
+            {formatCurrency(Math.round(maxVal * frac), 0)}
           </span>
         ))}
       </div>
@@ -442,7 +442,7 @@ export function BudgetInsightsPanel({
                         <p className="font-figure" style={{ fontSize: 14, color: c.text, margin: 0 }}>
                           {recurringPct}%
                         </p>
-                        <p style={{ fontSize: 8, color: c.textFaint, margin: 0, letterSpacing: 0.3 }}>FIXED</p>
+                        <p style={{ fontSize: 10, color: c.textFaint, margin: 0, letterSpacing: 0.3 }}>FIXED</p>
                       </div>
                     </div>
                   </div>
@@ -625,7 +625,7 @@ export function BudgetInsightsPanel({
                       <p className="font-figure" style={{ fontSize: 14, color: c.text, margin: 0 }}>
                         {recurringPct}%
                       </p>
-                      <p style={{ fontSize: 8, color: c.textFaint, margin: 0, letterSpacing: 0.3 }}>FIXED</p>
+                      <p style={{ fontSize: 10, color: c.textFaint, margin: 0, letterSpacing: 0.3 }}>FIXED</p>
                     </div>
                   </div>
                 </div>

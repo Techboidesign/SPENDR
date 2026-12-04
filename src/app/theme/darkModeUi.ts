@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import type { ExpenseType } from '../data/types';
 import type { AppColorPalette } from './appColors';
-import { categoryDisplayColor, categorySummaryBadgeColors } from './categoryDisplayColor';
+import { categoryDisplayColor, categorySummaryBadgeColors, readableOn } from './categoryDisplayColor';
 import { ONBOARDING_CHIP_ICON, onboardingIconGradient } from './onboardingDarkUi';
 
 export function hexToRgba(hex: string, alpha: number): string {
@@ -107,7 +107,7 @@ export function categoryPillStyle(
       backgroundColor: cat.bg,
       border: `1px solid ${hexToRgba(accent, 0.125)}`,
       boxShadow: `0 1px 3px ${hexToRgba(accent, 0.09)}`,
-      color: accent,
+      color: readableOn(accent, cat.bg, false),
     };
   }
   return {
@@ -192,16 +192,16 @@ export function expenseTypeBadge(
   if (type === 'one-time') {
     return isDark
       ? { color: '#22D3EE', bg: 'rgba(6, 182, 212, 0.18)' }
-      : { color: '#0891B2', bg: '#CFFAFE' };
+      : { color: readableOn('#0891B2', '#CFFAFE', false), bg: '#CFFAFE' };
   }
   if (type === 'monthly') {
     return isDark
       ? { color: c.warning, bg: c.warningSoft }
-      : { color: '#D97706', bg: '#FEF3C7' };
+      : { color: c.warningText, bg: '#FEF3C7' };
   }
   return isDark
     ? { color: '#C4B5FD', bg: 'rgba(124, 58, 237, 0.18)' }
-    : { color: '#7C3AED', bg: '#EDE9FE' };
+    : { color: readableOn('#7C3AED', '#EDE9FE', false), bg: '#EDE9FE' };
 }
 
 export function categoryExpenseBadge(
@@ -214,7 +214,7 @@ export function categoryExpenseBadge(
 
 export const expenseMetaBadgeStyle: CSSProperties = {
   display: 'inline-block',
-  fontSize: 9,
+  fontSize: 10,
   fontWeight: 600,
   padding: '2px 6px',
   borderRadius: 4,

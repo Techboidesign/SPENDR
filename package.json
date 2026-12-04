@@ -10,7 +10,7 @@
     "preview:host": "vite preview --host",
     "deploy:netlify": "npm run build && npx netlify-cli deploy --prod --dir=dist",
     "typecheck": "tsc --noEmit",
-    "test": "node scripts/test-parse-receipt-text.mjs"
+    "test": "node scripts/test-parse-receipt-text.mjs && node scripts/test-format-currency.mjs"
   },
   "engines": {
     "node": ">=20"

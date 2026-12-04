@@ -15,7 +15,7 @@ import { SectionTitle } from '../ui/SectionTitle';
 import { TAB_BAR_CLEARANCE } from '../BottomTabBar';
 import { useAppColors, useAppearance } from '../../context/AppearanceContext';
 import { budgetRingTrackColor, chartTooltipStyle } from '../../theme/darkModeUi';
-import { categoryChartColor } from '../../theme/categoryDisplayColor';
+import { categoryChartColor, compositeHexOnHex, readableOn } from '../../theme/categoryDisplayColor';
 import { CATEGORY_ICON_MAP, type CategoryIconKey } from '../../data/categoryConfig';
 import { AppIconChip } from '../ui/AppIconChip';
 import { HOME_CHOREOGRAPHY } from '../../theme/motion';
@@ -435,6 +435,10 @@ export default function HomeScreen() {
         ? '#FEF3C7'
         : '#FEE2E2';
   const budgetBadgeBg = isDark ? budgetRingTrackColor(budgetBg, isDark, c) : budgetBg;
+  // Text on the pill: same hue as the ring, shifted until it passes AA on the pill's own background.
+  const budgetTextColor = hasBudget
+    ? readableOn(budgetColor, isDark ? compositeHexOnHex(budgetBg, 0.22, c.surface) : budgetBg, isDark)
+    : c.accentText;
   const budgetRingKey = `${range}-${selectedMonthKey}`;
 
   const topCategories = useMemo(() =>
@@ -648,9 +652,9 @@ export default function HomeScreen() {
                 <div style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
                   <span style={{
                     display: 'block',
-                    fontSize: 8.5,
+                    fontSize: 10,
                     fontWeight: 700,
-                    color: '#A09CC4',
+                    color: c.textMuted,
                     letterSpacing: 1.8,
                     textTransform: 'uppercase' as const,
                   }}>
@@ -697,7 +701,7 @@ export default function HomeScreen() {
                     <span style={{
                       fontSize: 11,
                       fontWeight: 700,
-                      color: budgetColor,
+                      color: budgetTextColor,
                     }}>
                       {hasBudget ? `${animatedBudgetPct.toFixed(0)}% of budget` : 'Set budget'}
                     </span>
@@ -753,11 +757,11 @@ export default function HomeScreen() {
                         cursor: 'pointer',
                         fontSize: 11,
                         fontWeight: 600,
-                        color: c.accent,
+                        color: c.accentText,
                         fontFamily: 'inherit',
                       }}
                     >
-                      See all <ArrowRight size={11} weight="light" color={c.accent} />
+                      See all <ArrowRight size={11} weight="light" color={c.accentText} />
                     </button>
                   }
                 >

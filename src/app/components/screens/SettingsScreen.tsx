@@ -9,6 +9,7 @@ import { useAppColors, useAppearance } from '../../context/AppearanceContext';
 import type { NotificationPreferences } from '../../data/types';
 import { mergeNotificationPreferences } from '../../data/notificationPreferences';
 import { useApp } from '../../context/AppContext';
+import { getCurrencySymbol } from '../../utils/currencySymbol';
 import { useOnboarding } from '../../context/OnboardingContext';
 import { CategoryIcon } from '../CategoryIcon';
 import { AddCustomCategoryButton } from '../settings/AddCustomCategoryButton';
@@ -91,7 +92,7 @@ function SettingsRow({
       }}
     >
       <AppIconChip icon={Icon} accentColor={danger ? c.danger : iconColor} lightBg={iconBg} />
-      <span style={{ flex: 1, ...listRowLabelStyle(c), color: danger ? c.danger : c.text }}>{label}</span>
+      <span style={{ flex: 1, ...listRowLabelStyle(c), color: danger ? c.dangerText : c.text }}>{label}</span>
       {value && <span style={{ fontSize: 13, color: c.textFaint }}>{value}</span>}
       {onClick && <CaretRight size={15} weight="light" color={c.textFaint} />}
     </button>
@@ -138,6 +139,7 @@ function InlineEditRow({
 }) {
   const c = useAppColors();
   const { isDark } = useAppearance();
+  const { state: appState, formatCurrency } = useApp();
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState(String(amount));
 
@@ -166,7 +168,7 @@ function InlineEditRow({
       >
         <AppIconChip icon={Icon} accentColor={iconColor} lightBg={iconBg} />
         <span style={{ flex: 1, ...listRowLabelStyle(c) }}>{label}</span>
-        <span style={{ fontSize: 13, fontWeight: 600, color: open ? c.accent : c.textFaint }}>€{amount.toLocaleString()}</span>
+        <span style={{ fontSize: 13, fontWeight: 600, color: open ? c.accentText : c.textFaint }}>{formatCurrency(amount)}</span>
         <div style={{
           width: 22, height: 22, borderRadius: 11,
           backgroundColor: open ? c.accent : c.surfaceInset,
@@ -196,7 +198,7 @@ function InlineEditRow({
               <span style={{
                 position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)',
                 fontSize: 16, fontWeight: 600, color: c.textFaint,
-              }}>€</span>
+              }}>{getCurrencySymbol(appState.currency)}</span>
               <input
                 autoFocus
                 type="number"
@@ -686,7 +688,7 @@ export default function SettingsScreen() {
           <div style={{ flex: 1 }}>
             <p style={{ fontSize: 16, fontWeight: 800, color: c.text, margin: 0 }}>Spendr</p>
             <p style={{ fontSize: 11, color: c.textFaint, margin: '2px 0 0' }}>
-              By Alejandro Alvarez · <a href="https://www.techboi.design" target="_blank" rel="noopener noreferrer" style={{ color: c.accent, fontWeight: 600, textDecoration: 'none' }}>www.techboi.design</a>
+              By Alejandro Alvarez · <a href="https://www.techboi.design" target="_blank" rel="noopener noreferrer" style={{ color: c.accentText, fontWeight: 600, textDecoration: 'none' }}>www.techboi.design</a>
             </p>
           </div>
           <div style={{ textAlign: 'right' }}>
@@ -701,8 +703,8 @@ export default function SettingsScreen() {
 
         {/* ── Legal ── */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '8px 0 4px' }}>
-          <Info size={12} weight="light" color="#D1D5DB" />
-          <p style={{ fontSize: 11, color: '#D1D5DB', margin: 0 }}>
+          <Info size={12} weight="light" color={c.textFaint} />
+          <p style={{ fontSize: 11, color: c.textFaint, margin: 0 }}>
             © 2026 Alejandro Alvarez. All rights reserved.
           </p>
         </div>

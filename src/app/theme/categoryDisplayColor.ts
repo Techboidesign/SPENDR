@@ -76,25 +76,25 @@ export function compositeHexOnHex(fgHex: string, alpha: number, bgHex: string): 
 const GLYPH_ON_DARK_TARGET = '#F2F2F7';
 
 /**
- * Lighten a category accent (same hue family) until it meets WCAG AA (4.5:1)
- * against a dark pill or modal surface.
+ * The one text-contrast guard for chips/badges: keep `fgHex`'s hue and shift it
+ * (darker on light, lighter on dark) until it meets WCAG AA against `bgHex`.
  */
+export function readableOn(fgHex: string, bgHex: string, isDark: boolean, minRatio = 4.5): string {
+  const target = isDark ? GLYPH_ON_DARK_TARGET : '#000000';
+  for (let mix = 0; mix <= 1; mix += 0.04) {
+    const candidate = mix === 0 ? fgHex : mixHexToward(fgHex, target, mix);
+    if (contrastRatio(candidate, bgHex) >= minRatio) return candidate;
+  }
+  return target;
+}
+
+/** Lighten a category accent (same hue family) until it meets AA on a dark pill or modal surface. */
 export function categoryGlyphOnDarkBg(
   category: { id: string; color: string; iconColor?: string },
   bgHex: string,
   minRatio = 4.5,
 ): string {
-  const accent = categoryDisplayColor(category, true);
-  let mix = 0;
-  let candidate = accent;
-
-  while (mix <= 1) {
-    if (contrastRatio(candidate, bgHex) >= minRatio) return candidate;
-    mix += 0.06;
-    candidate = mixHexToward(accent, GLYPH_ON_DARK_TARGET, mix);
-  }
-
-  return GLYPH_ON_DARK_TARGET;
+  return readableOn(categoryDisplayColor(category, true), bgHex, true, minRatio);
 }
 
 /** Header/meta badges (expense modal summary, list rows) — WCAG-safe on dark surfaces. */
@@ -105,7 +105,7 @@ export function categorySummaryBadgeColors(
 ): { color: string; bg: string } {
   const accent = categoryDisplayColor(category, isDark);
   if (!isDark) {
-    return { color: accent, bg: category.bg };
+    return { color: readableOn(accent, category.bg, false), bg: category.bg };
   }
   const bg = compositeHexOnHex(accent, 0.26, surfaceHex);
   return { color: categoryGlyphOnDarkBg(category, bg), bg };

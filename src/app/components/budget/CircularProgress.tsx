@@ -86,7 +86,7 @@ export function CircularProgress({
           fill={strokeColor}
           style={{
             ...figureTextStyle,
-            fontSize: displayPercent >= 100 ? 9 : 10,
+            fontSize: 10,
             fill: strokeColor,
             transition: 'opacity 0.3s ease, fill 0.25s ease',
             opacity: labelPct > 0 ? 1 : 0,

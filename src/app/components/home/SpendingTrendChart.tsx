@@ -8,7 +8,7 @@ export function SpendingTrendChart({
   formatCurrency,
 }: {
   data: { month: string; total: number; isLast: boolean }[];
-  formatCurrency: (n: number) => string;
+  formatCurrency: (n: number, fractionDigits?: number) => string;
 }) {
   const c = useAppColors();
   const { isDark } = useAppearance();
@@ -115,7 +115,7 @@ export function SpendingTrendChart({
             key={i}
             className="font-figure"
             style={{
-              fontSize: 7,
+              fontSize: 10,
               color: c.textFaint,
               lineHeight: 1,
               overflow: 'hidden',
@@ -123,7 +123,7 @@ export function SpendingTrendChart({
               whiteSpace: 'nowrap',
             }}
           >
-            {formatCurrency(Math.round(maxVal * frac))}
+            {formatCurrency(Math.round(maxVal * frac), 0)}
           </span>
         ))}
       </div>
@@ -135,8 +135,8 @@ export function SpendingTrendChart({
           <div key={`label-${i}`} style={{ flex: 1, textAlign: 'center' }}>
             <span
               style={{
-                fontSize: 9,
-                color: d.isLast ? c.accent : c.textFaint,
+                fontSize: 10,
+                color: d.isLast ? c.accentText : c.textFaint,
                 fontWeight: d.isLast ? 600 : 400,
               }}
             >

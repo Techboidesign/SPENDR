@@ -311,6 +311,7 @@ function PasswordSheet({ open, onClose }: { open: boolean; onClose: () => void }
 /* ─────────── Main screen ─────────── */
 export default function UserProfileScreen() {
   const c = useAppColors();
+  const { isDark } = useAppearance();
   const { state, dispatch } = useApp();
   const { exit } = useSubPageNav();
   const navigate = useNavigate();
@@ -417,7 +418,7 @@ export default function UserProfileScreen() {
           }}
         >
           <ArrowLeft size={18} weight="light" color="#3E37FF" />
-          <span style={{ fontSize: 15, fontWeight: 500, color: c.accent }}>Settings</span>
+          <span style={{ fontSize: 15, fontWeight: 500, color: c.accentText }}>Settings</span>
         </button>
         <h2 style={{
           fontSize: 17, fontWeight: 700, color: c.text,
@@ -473,7 +474,7 @@ export default function UserProfileScreen() {
         <p style={{ fontSize: 19, fontWeight: 800, color: c.text, margin: '0 0 3px' }}>{state.userFullName}</p>
         <p style={{ fontSize: 13, color: c.textFaint, margin: '0 0 8px' }}>{state.userEmail}</p>
         <div style={{ padding: '4px 12px', borderRadius: 20, backgroundColor: c.chipSelectedBg, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <span style={{ fontSize: 11, fontWeight: 600, color: c.accent }}>Personal · Free</span>
+          <span style={{ fontSize: 11, fontWeight: 600, color: c.accentText }}>Personal · Free</span>
         </div>
       </div>
 
@@ -504,7 +505,7 @@ export default function UserProfileScreen() {
               <p style={{ fontSize: 11, color: c.textFaint, margin: '0 0 1px', fontWeight: 500 }}>Password</p>
               <p style={{ fontSize: 14, fontWeight: 500, color: c.text, margin: 0, letterSpacing: 2 }}>••••••••</p>
             </div>
-            <span style={{ fontSize: 12, fontWeight: 600, color: c.accent, marginRight: 4 }}>Change</span>
+            <span style={{ fontSize: 12, fontWeight: 600, color: c.accentText, marginRight: 4 }}>Change</span>
             <CaretRight size={15} weight="light" color={c.textFaint} />
           </button>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '13px 16px' }}>
@@ -535,7 +536,7 @@ export default function UserProfileScreen() {
             }}
           >
             <AppIconChip icon={SignOut} accentColor="#F97316" lightBg="#FFF7ED" />
-            <span style={{ fontSize: 14, fontWeight: 500, color: '#F97316' }}>Sign Out</span>
+            <span style={{ fontSize: 14, fontWeight: 500, color: isDark ? '#F97316' : c.warningText }}>Sign Out</span>
           </button>
         </ProfileCard>
       </div>

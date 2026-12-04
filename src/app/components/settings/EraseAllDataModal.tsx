@@ -257,7 +257,7 @@ export function EraseAllDataModal({
                     marginBottom: 10,
                   }}
                 >
-                  <DownloadSimple size={18} weight="light" color={c.accent} />
+                  <DownloadSimple size={18} weight="light" color={c.accentText} />
                   {exportAcknowledged ? 'Backup exported — you’re set' : 'Export backup first'}
                 </button>
                 <button
@@ -305,11 +305,11 @@ export function EraseAllDataModal({
                     fontFamily: 'inherit',
                     fontSize: 14,
                     fontWeight: 600,
-                    color: c.accent,
+                    color: c.accentText,
                     opacity: isErasing ? 0.5 : 1,
                   }}
                 >
-                  <ArrowLeft size={16} weight="light" color={c.accent} />
+                  <ArrowLeft size={16} weight="light" color={c.accentText} />
                   Back
                 </button>
                 <div style={{

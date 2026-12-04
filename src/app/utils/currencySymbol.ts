@@ -9,6 +9,8 @@ export function getCurrencySymbol(currency: string): string {
       return '$';
     case 'JPY':
       return '¥';
+    case 'CHF':
+      return 'CHF\u00A0';
     case 'CAD':
       return 'C$';
     case 'AUD':

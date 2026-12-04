@@ -70,6 +70,7 @@ import {
 } from '../data/focusCategory';
 import { parsePrimaryGoal } from '../data/primaryGoalConfig';
 import { goalRequiresTargetSetup } from '../data/primaryGoalTarget';
+import { formatCurrency as formatMoney } from '../utils/formatCurrency';
 import {
   buildCanonicalRecurringMap,
   recurringAppliesToMonth,
@@ -236,7 +237,7 @@ interface AppContextType {
   addModalDraft: ExpenseFormDraft | null;
   openAddModal: (expense?: Expense, draft?: ExpenseFormDraft) => void;
   closeAddModal: () => void;
-  formatCurrency: (amount: number) => string;
+  formatCurrency: (amount: number, fractionDigits?: number) => string;
   isDataLoading: boolean;
   isParsingReceipt: boolean;
   parseStatusMessage: string;
@@ -565,20 +566,8 @@ export function AppProvider({
     setExpenseFocus(null);
   }, []);
 
-  const formatCurrency = (amount: number) => {
-    const symbol =
-      state.currency === 'EUR'
-        ? '€'
-        : state.currency === 'USD'
-          ? '$'
-          : state.currency === 'GBP'
-            ? '£'
-            : state.currency;
-    if (state.currency === 'EUR') return `€${amount.toFixed(2)}`;
-    if (state.currency === 'USD') return `$${amount.toFixed(2)}`;
-    if (state.currency === 'GBP') return `£${amount.toFixed(2)}`;
-    return `${symbol}${amount.toFixed(2)}`;
-  };
+  const formatCurrency = (amount: number, fractionDigits?: number) =>
+    formatMoney(amount, state.currency, fractionDigits);
 
   const categories = useMemo(
     () =>
@@ -635,13 +624,10 @@ export function AppProvider({
     [state.expenses, state.primaryGoal],
   );
 
-  const formatCurrencyFromState = useCallback((amount: number) => {
-    const currency = stateRef.current.currency;
-    if (currency === 'EUR') return `€${amount.toFixed(2)}`;
-    if (currency === 'USD') return `$${amount.toFixed(2)}`;
-    if (currency === 'GBP') return `£${amount.toFixed(2)}`;
-    return `${currency}${amount.toFixed(2)}`;
-  }, []);
+  const formatCurrencyFromState = useCallback(
+    (amount: number) => formatMoney(amount, stateRef.current.currency),
+    [],
+  );
 
   const openDraftFromScan = useCallback((item: ReceiptScanResult['item']) => {
     setEditingExpense(null);
